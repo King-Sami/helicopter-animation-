@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Helicopter Delivery Tracker</title>
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(135deg,#1e90ff,#00c6ff);
+  color: white;
+  text-align: center;
+  padding-top: 100px;
+}
+
+.box {
+  background: white;
+  color: black;
+  width: 320px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.progress {
+  width: 100%;
+  background: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.bar {
+  width: 0%;
+  height: 20px;
+  background: #1e90ff;
+  transition: width 0.1s linear; /* smooth animation */
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #1e90ff;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #0d6efd;
+}
+
+.heli {
+  font-size: 40px;
+  margin-bottom: 10px;
+  animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+
+<div class="heli">🚁</div>
+
+<h3>Helicopter Delivery</h3>
+
+<button onclick="start()">Delivery</button>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<p id="status">Waiting to start...</p>
+
+</div>
+
+<script>
+function start() {
+  let bar = document.getElementById("bar");
+  let status = document.getElementById("status");
+  let width = 0;
+
+  // Delivery steps with percentages
+  let steps = [
+    {text: "Order received 📦", percent: 10},
+    {text: "Package loaded into helicopter 🚁", percent: 30},
+    {text: "Helicopter taking off...", percent: 50},
+    {text: "Flying to your location...", percent: 70},
+    {text: "Almost there...", percent: 90},
+    {text: "Delivery completed!", percent: 100}
+  ];
+
+  let stepIndex = 0;
+
+  // Smooth progress using small increments
+  let interval = setInterval(function() {
+    if(width >= 100) {
+      clearInterval(interval);
+      status.innerHTML = "Package delivered successfully!";
+    } else {
+      width += 0.5; // smooth increment
+      bar.style.width = width + "%";
+
+      // Check if we reached the next step
+      if(width >= steps[stepIndex].percent) {
+        status.innerHTML = steps[stepIndex].text;
+        stepIndex++;
+      }
+    }
+  }, 20); // runs every 20ms for smooth animation
+}
+</script>
+
+</body>
+</html>
